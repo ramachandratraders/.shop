@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Ramachandra Traders",
+    "slug": "ramachandra-traders",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "ramachandra",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#2563eb"
+    },
+    "android": {
+      "package": "com.ramachandratraders.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#2563eb"
+      },
+      "permissions": ["POST_NOTIFICATIONS"]
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ramachandratraders.app",
+      "buildNumber": "1"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications"
+    ],
+    "extra": {
+      "apiUrl": "http://localhost:5000",
+      "storefrontUrl": "http://localhost:3000"
+    }
+  }
+}

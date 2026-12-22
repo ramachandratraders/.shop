@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+MobileApp/node_modules/
+Website/frontend/node_modules/
+Website/backend/node_modules/
+
+# Build outputs
+.next/
+dist/
+build/
+*.tsbuildinfo
+
+# Environment files (secrets - never commit)
+.env
+.env.local
+.env.*.local
+Website/backend/.env
+Website/frontend/.env.local
+MobileApp/.env
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Expo
+.expo/
+.expo-shared/
+
+# Vercel
+.vercel/
+
+# Uploads (local development)
+uploads/
+
+# Local development database (scripts/dev-db.ps1)
+mongodb-data/
+
+# Coverage
+coverage/
+
+# Turbo
+.turbo/
+.vercel
+.env*
+!.env.example
+!**/.env.example
+
+# Local audit notes and documents (not part of the app)
+/AUDIT_RESULTS.json
+/FUNCTIONAL_AUDIT.md
+/*.docx
+/Website/backend/src/seed/auditVerification.ts
