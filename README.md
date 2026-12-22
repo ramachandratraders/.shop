@@ -44,7 +44,3 @@ MobileApp/      Android and iOS app (Expo)
 shared/         Shared types and constants
 DEPLOYMENT.md   Full deployment guide
 ```
-
-## License
-
-MIT
