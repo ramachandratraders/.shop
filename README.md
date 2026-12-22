@@ -5,52 +5,34 @@
 Online shopping platform for **Ramachandra Traders**, a tiles, paints, electricals,
 sanitary and hardware shop.
 
-It includes a customer website, an admin dashboard and Android/iOS mobile apps, all
-connected to one backend so the catalogue, prices, orders and stock stay in sync.
+## Why this project
 
-## Why this exists
+- Customers can browse products and order from home instead of visiting the shop for every item.
+- The shop owner gets one place to manage products, orders, payments and deliveries.
+- The same store works on the web and on Android/iOS phones from one shared backend.
 
-- Make it easy for local customers to find products and order online.
-- Offer home delivery with online payment or Cash on Delivery.
-- Give the shop owner one place to manage the whole online store.
-- Reach customers on both web and mobile.
+## How it works
 
-## What customers can do
+- **Customer website:** sign in, browse the catalogue, check delivery to a pincode, add to cart, apply coupons and place an order.
+- **Payments:** pay online via UPI, card or netbanking, or choose Cash on Delivery.
+- **Admin dashboard:** manage products, categories, offers, orders, shipping and refunds, and view sales.
+- **Mobile apps:** the same shopping flow on Android and iOS using a native app.
+- **Backend:** one API and MongoDB database keep products, prices, orders and stock in sync across all platforms.
 
-- Browse products by category, search and sort items.
-- Check whether their pincode is serviceable and see the delivery estimate.
-- Add items to a cart or wishlist and save delivery addresses.
-- Apply coupons and pay online (UPI / card / netbanking) or choose Cash on Delivery.
-- View order history, cancel or return items and track shipments.
+## Order flow
 
-## What the owner can do
+1. Customer signs in and adds products to the cart.
+2. Checks delivery pincode and places the order.
+3. Pays online or selects Cash on Delivery.
+4. Shop confirms, packs and ships the order.
+5. Customer tracks the shipment until delivery.
 
-- Manage products, categories, offers and banners.
-- View orders and move them through packing, shipping and delivery.
-- Create shipments, download labels and track courier updates.
-- Record cash collected for Cash on Delivery orders.
-- Process cancellations, returns and refunds.
-- See sales overview and top-selling products.
-
-## How an order works
-
-1. Customer signs in, adds products to the cart and checks delivery to their pincode.
-2. Customer places the order and pays online or picks Cash on Delivery.
-3. The shop confirms, packs and ships the order.
-4. The customer tracks the shipment until it is delivered.
-
-## Platforms
-
-- **Customer website** — shop from mobile or desktop.
-- **Admin dashboard** — run the store, orders and shipping.
-- **Android and iOS apps** — the same shopping experience on phones.
-- **Shared backend** — one API and database keep everything in sync.
-
-## Technology overview
+## Tech stack
 
 - Website and admin: Next.js and React.
 - Mobile apps: React Native with Expo.
 - Backend: Node.js (Express) with MongoDB.
+- Shared types and constants keep all clients in sync.
 
 ## Project structure
 
@@ -59,52 +41,33 @@ Website/
 ├── backend/    REST API, database models and tests
 └── frontend/   Customer storefront + admin dashboard
 MobileApp/      Android and iOS app (Expo)
-shared/         Shared types and constants used by all clients
+shared/         Shared types and constants
 DEPLOYMENT.md   Full deployment guide
 ```
 
 ## Getting started
 
-### Requirements
-
-- Node.js 20 or newer
-- A MongoDB Atlas cluster or a local replica set
-- A Google OAuth web client
-
-### 1. Backend
+Requirements: Node.js 20+, a MongoDB Atlas cluster (or local replica set), and a Google OAuth web client.
 
 ```bash
+# Backend
 cd Website/backend
-cp .env.example .env
+cp .env.example .env      # fill required values
 npm install
 npm run seed
-npm run dev
-```
+npm run dev               # http://localhost:5000
 
-The API runs at `http://localhost:5000`. Fill the required values in `.env` before
-starting — see [DEPLOYMENT.md](DEPLOYMENT.md) for configuration details.
-
-### 2. Website and admin
-
-```bash
+# Website + admin
 cd Website/frontend
 cp .env.local.example .env.local
 npm install
-npm run dev
-```
+npm run dev               # http://localhost:3000, admin at /admin
 
-Open `http://localhost:3000` for the storefront and `/admin` for the admin dashboard.
-
-### 3. Mobile app
-
-```bash
+# Mobile app
 cd MobileApp
 npm install
 npx expo start
 ```
-
-Point the app at the backend URL using `EXPO_PUBLIC_API_URL` (use your computer's LAN
-address when testing on a physical phone).
 
 ## Testing
 
@@ -114,13 +77,11 @@ cd Website/frontend && npm run typecheck && npm run build
 cd MobileApp && npx tsc --noEmit
 ```
 
-The backend smoke test runs the full catalogue → cart → checkout → admin flow against
-an in-memory MongoDB, without needing external services.
+The smoke test runs the full catalogue → cart → checkout → admin flow against an in-memory MongoDB.
 
 ## Deployment
 
-Step-by-step instructions for the backend, website, webhooks and mobile builds are in
-[DEPLOYMENT.md](DEPLOYMENT.md).
+See [DEPLOYMENT.md](DEPLOYMENT.md) for backend, website, webhook and mobile build instructions.
 
 ## License
 
