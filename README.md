@@ -45,44 +45,6 @@ shared/         Shared types and constants
 DEPLOYMENT.md   Full deployment guide
 ```
 
-## Getting started
-
-Requirements: Node.js 20+, a MongoDB Atlas cluster (or local replica set), and a Google OAuth web client.
-
-```bash
-# Backend
-cd Website/backend
-cp .env.example .env      # fill required values
-npm install
-npm run seed
-npm run dev               # http://localhost:5000
-
-# Website + admin
-cd Website/frontend
-cp .env.local.example .env.local
-npm install
-npm run dev               # http://localhost:3000, admin at /admin
-
-# Mobile app
-cd MobileApp
-npm install
-npx expo start
-```
-
-## Testing
-
-```bash
-cd Website/backend && npm run test:smoke
-cd Website/frontend && npm run typecheck && npm run build
-cd MobileApp && npx tsc --noEmit
-```
-
-The smoke test runs the full catalogue → cart → checkout → admin flow against an in-memory MongoDB.
-
-## Deployment
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for backend, website, webhook and mobile build instructions.
-
 ## License
 
 MIT
